@@ -1,0 +1,6 @@
+id;book_id;start_date;end_date;rating;comments
+1;1;2025-01-10;2025-01-25;5;Un libro increíble, lo disfruté mucho.
+2;3;2025-02-01;2025-02-28;4;Historia muy profunda y bien construida.
+3;5;2025-03-05;2025-03-20;3;Interesante, aunque un poco lento en algunas partes.
+4;2;2025-03-10;2025-04-05;5;Me encantó, absolutamente recomendable.
+5;4;2025-04-01;2025-04-15;4;Un clásico que merece la pena leer al menos una vez.
