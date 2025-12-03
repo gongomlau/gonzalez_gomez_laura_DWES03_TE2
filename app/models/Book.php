@@ -5,9 +5,10 @@ class Book implements JsonSerializable {
     private string $genre;
     private int $pages;
     private string $synopsis;
+    private string $isbn;
     private string $cover;
 
-    public function __construc($id, $title, $author, $genre, $pages, $synopsis, $cover)
+    public function __construc($id, $title, $author, $genre, $pages, $synopsis, $isbn, $cover)
 	{
 	$this->id = $id;
 	$this->title = $title;
@@ -15,6 +16,7 @@ class Book implements JsonSerializable {
     $this->genre = $genre;
 	$this->pages = $pages;
 	$this->$synopsis = $synopsis;
+    $this->$isbn = $isbn;
     $this->$cover = $cover;
     }
     
@@ -27,7 +29,8 @@ class Book implements JsonSerializable {
             'genre'  => $this->genre,
             'pages'   => $this->pages,
             'synopsis'  => $this->synopsis,
-            'cover'   => $this->cover,
+            'isbn' => $this->isbn,
+            'cover'   => $this->cover
         ];
     }
 
@@ -63,6 +66,11 @@ class Book implements JsonSerializable {
 	{
 		return $this->synopsis;
 	}
+    
+    public function getIsbn()
+    {
+        return $this->isbn;
+    }
 
     public function getCover()
     {
@@ -115,6 +123,13 @@ class Book implements JsonSerializable {
 		return $this;
 	}
 
+    public function setIsbn($isbn)
+    {
+        $this->isbn = $isbn;
+
+        return $this;
+    }
+    
     public function setCover($cover)
     {
         $this->cover = $cover;
