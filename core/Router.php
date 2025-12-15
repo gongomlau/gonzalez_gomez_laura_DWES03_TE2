@@ -31,7 +31,7 @@ class Router
     private function handleCrud($controller, string $method, $id): array {
         if ($method === 'GET') {
             return $id
-                ? $controller->getById($id)
+                ? $controller->getById((int)$id)
                 : $controller->getAll();
         }
 
@@ -47,7 +47,7 @@ class Router
                     'message' => 'ID es requerido para actualizar'
                 ];
             }
-            return $controller->update($id);
+            return $controller->update((int)$id);
         }
 
         if ($method === 'DELETE') {
@@ -58,7 +58,7 @@ class Router
                     'message' => 'ID es requerido para eliminar'
                 ];
             }
-            return $controller->delete($id);
+            return $controller->delete((int)$id);
         }
 
         return [

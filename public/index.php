@@ -5,14 +5,17 @@ use Core\Router;
 header('Content-Type: application/json');
 
 require_once __DIR__ . '/../vendor/autoload.php';
+
 // Obtenemos el metodo HTTP y la URI solicitada
 $method = $_SERVER['REQUEST_METHOD'];
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
-// Eliminamos el prefijo public de la ruta si es necesario
-$basePath = '/public';
-if (strpos($uri, $basePath) === 0) {
-    $uri = substr($uri, strlen($basePath));
+// Eliminamos la raiz de la ruta si es necesario
+$uri = str_replace('/gonzalez_gomez_laura_DWES03_TE2/public', '', $uri);
+
+$uri = rtrim($uri, '/');
+if ($uri === '') {
+    $uri = '/';
 }
 
 // Creamos una instancia del enrutador y despachamos la solicitud
